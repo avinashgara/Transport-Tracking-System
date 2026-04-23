@@ -35,13 +35,20 @@ interface BusInfo {
   location?: { latitude: number; longitude: number; speed: number; heading: number } | null;
 }
 
+interface Stop {
+  id: string;
+  name: string;
+  latitude: number;
+  longitude: number;
+}
+
 interface RouteInfo {
   id: string;
   number: string;
   name: string;
   color: string;
   status: string;
-  routeStops: Array<{ stopOrder: number; stop: { id: string; name: string; latitude: number; longitude: number } }>;
+  routeStops: Array<{ stopOrder: number; stop: Stop }>;
 }
 
 interface InitialBus {
@@ -93,18 +100,24 @@ export default function PassengerTabs({
   const [nearestStop, setNearestStop] = useState<string | null>(null);
   const [, startTransition] = useTransition();
 
-  const allStopsFlat = activeRoutes.flatMap((r) => r.routeStops.map((rs) => rs.stop));
-  const uniqueStops = Array.from(new Map(allStopsFlat.map(s => [s.id, s])).values());
-  const allStopNames = uniqueStops.map(s => s.name).sort();
+  const allStopsFlat: Stop[] = activeRoutes.flatMap((r) => r.routeStops.map((rs) => rs.stop));
+  const uniqueStops: Stop[] = Array.from(
+    new Map(allStopsFlat.map((s) => [s.id, s])).values()
+  );
+  const allStopNames = uniqueStops.map((s) => s.name).sort();
 
   // Helper to find nearest stop
-  const findNearestStop = useCallback((lat: number, lng: number) => {
+  const findNearestStop = useCallback((lat: number, lng: number): Stop | null => {
+    if (uniqueStops.length === 0) return null;
     let minD = Infinity;
-    let closest = null;
-    uniqueStops.forEach(s => {
+    let closest: Stop | null = null;
+    for (const s of uniqueStops) {
       const d = Math.sqrt(Math.pow(s.latitude - lat, 2) + Math.pow(s.longitude - lng, 2));
-      if (d < minD) { minD = d; closest = s; }
-    });
+      if (d < minD) {
+        minD = d;
+        closest = s;
+      }
+    }
     return closest;
   }, [uniqueStops]);
 

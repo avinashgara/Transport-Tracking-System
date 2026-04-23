@@ -24,7 +24,7 @@ export interface ETAPrediction {
   stopId: string;
   stopName: string;
   minutesAway: number;
-  arrivalTime: string;
+  predictedArrival: string;
   confidence: number;
   isPassed?: boolean;
 }
@@ -75,7 +75,7 @@ export async function calculateETAs(params: {
         stopId: stop.id,
         stopName: stop.name,
         minutesAway: 0,
-        arrivalTime: now.toISOString(),
+        predictedArrival: now.toISOString(),
         confidence: 100,
         isPassed: true
       } as any);
@@ -125,7 +125,7 @@ export async function calculateETAs(params: {
       stopId: stop.id,
       stopName: stop.name,
       minutesAway: Math.round(accumulatedMinutes),
-      arrivalTime: predictedArrival.toISOString(),
+      predictedArrival: predictedArrival.toISOString(),
       confidence,
     });
 

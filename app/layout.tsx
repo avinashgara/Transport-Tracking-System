@@ -16,6 +16,7 @@ export const metadata: Metadata = {
 };
 
 import { ThemeProvider } from "@/components/theme-provider";
+import ChatBubble from "@/components/chat/ChatBubble";
 
 export default function RootLayout({
   children,
@@ -32,6 +33,7 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           {children}
+          <ChatBubble />
           <Toaster richColors position="top-right" />
         </ThemeProvider>
       </body>

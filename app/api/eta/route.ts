@@ -17,6 +17,10 @@ export async function GET(req: NextRequest) {
         with: { location: true },
       });
 
+      if (!bus || !bus.currentRouteId) {
+        return NextResponse.json({ error: "Bus or route not found" }, { status: 404 });
+      }
+
       const etas = await calculateETAs({
         busId,
         routeId: bus.currentRouteId,

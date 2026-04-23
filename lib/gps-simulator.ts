@@ -218,7 +218,7 @@ export async function simulateBus(busId: string): Promise<{ success: boolean; me
         id: nanoid(),
         busId,
         stopId: eta.stopId,
-        predictedArrival: eta.predictedArrival,
+        predictedArrival: new Date(eta.predictedArrival),
         confidence: eta.confidence,
         minutesAway: eta.minutesAway,
         updatedAt: new Date(),
@@ -226,7 +226,7 @@ export async function simulateBus(busId: string): Promise<{ success: boolean; me
       .onConflictDoUpdate({
         target: [etaPredictions.busId, etaPredictions.stopId],
         set: {
-          predictedArrival: eta.predictedArrival,
+          predictedArrival: new Date(eta.predictedArrival),
           confidence: eta.confidence,
           minutesAway: eta.minutesAway,
           updatedAt: new Date(),
